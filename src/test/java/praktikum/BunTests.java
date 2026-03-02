@@ -7,16 +7,16 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BunTest {
+class BunTests {
 
     @ParameterizedTest(name = "Bun: name={0}, price={1}")
     @CsvSource({
-            "черная булка, 100",
-            "белая булка, 200",
-            "красная булка, 300"
+            "Флюоресцентная булка R2-D3, 988",
+            "Краторная булка N-200i, 1255",
+            "Джедайская булка силы 3000, 3000"
     })
     @DisplayName("Bun: геттеры возвращают корректные значения")
-    void bun_getters(String name, float price){
+    void bunGettersTest(String name, float price){
         Bun bun = new Bun(name, price);
         assertEquals(name, bun.getName());
         assertEquals(price, bun.getPrice());
@@ -24,11 +24,11 @@ class BunTest {
 
     @Test
     @DisplayName("Bun: конструктор задаёт поля name и price")
-    void bun_constructor_setsFields(){
-        Bun bun = new Bun("тестовая булка", 100f);
+    void shouldSetNameAndPrice_whenBunCreatedTest(){
+        Bun bun = new Bun("Джедайская булка силы 3000", 3000f);
         assertAll(
-                () -> assertEquals("тестовая булка", bun.name),
-                () -> assertEquals(100f, bun.price)
+                () -> assertEquals("Джедайская булка силы 3000", bun.name),
+                () -> assertEquals(3000f, bun.price)
         );
     }
 }
